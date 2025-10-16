@@ -1,0 +1,157 @@
+/* Resetando estilos básicos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #121212;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Cabeçalho e navegação */
+header {
+    background: linear-gradient(45deg, #120f1b, #240f3d);
+    padding: 20px;
+    text-align: center;
+    z-index: 10;
+}
+
+header nav .logo h1 {
+    font-size: 2.5rem;
+    color: #00ff88;
+    font-family: 'Playfair Display', serif;
+}
+
+header nav .menu {
+    list-style: none;
+    padding: 0;
+}
+
+header nav .menu li {
+    display: inline;
+    margin: 0 15px;
+}
+
+header nav .menu li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+header nav .menu li a:hover {
+    color: #00ff88;
+}
+
+/* Seção Principal - Hero */
+.hero {
+    height: 100vh;
+    background: url('images/galaxy-background.jpg') no-repeat center center/cover;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    color: #fff;
+    box-shadow: 0 0 50px rgba(0, 255, 136, 0.6);
+    animation: parallaxEffect 30s infinite linear;
+}
+
+/* Texto da Seção Hero */
+.hero .content {
+    z-index: 10;
+    font-family: 'Playfair Display', serif;
+}
+
+.hero h2 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+}
+
+/* Estilo do botão */
+.hero .view-collection {
+    padding: 15px 30px;
+    background: transparent;
+    color: #fff;
+    border: 2px solid #00ff88;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero .view-collection:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(45deg, #00ff88, #ff00ff, #00ccff);
+    animation: galaxyEffect 2s infinite ease-in-out;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(30px);
+}
+
+.hero .view-collection:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(0, 255, 136, 1);
+}
+
+/* Animação de brilho galáctico no botão */
+@keyframes galaxyEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+}
+
+/* Efeito de parallax no fundo (movimento suave da imagem) */
+@keyframes parallaxEffect {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(50%, 50%, 0);
+    }
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1a1a1a;
+    font-size: 1rem;
+}
